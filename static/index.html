@@ -3,72 +3,58 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101b2c">
-  <meta name="description" content="BENTECH؛ خبرهای روز و وضعیت آب‌وهوای شهرها در یک داشبورد فارسی.">
-  <title>BENTECH | خبر و آب‌وهوا</title>
+  <meta name="theme-color" content="#101a2b">
+  <meta name="description" content="BENTECH؛ خبرهای روز ایران و جهان و پیش‌بینی آب‌وهوای شهرها، در تجربه‌ای سریع و فارسی.">
+  <meta name="color-scheme" content="light dark">
+  <title>BENTECH — نبض خبر و آب‌وهوا</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
 </head>
 <body>
-  <div class="page-shell">
-    <header class="topbar">
-      <a class="brand" href="/" aria-label="صفحه اصلی BENTECH">
-        <span class="brand-mark">B</span><span>BENTECH</span>
-      </a>
-      <nav><a class="active" href="#news">اخبار</a><a href="#weather">هواشناسی</a><a href="#about">درباره</a></nav>
-      <button class="icon-button" id="refreshAll" aria-label="تازه‌سازی اطلاعات" title="تازه‌سازی">↻</button>
+  <a class="skip-link" href="#main">رفتن به محتوای اصلی</a>
+  <div class="ambient ambient-one" aria-hidden="true"></div><div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="BENTECH، صفحه اصلی"><span class="brand-symbol">B<span>.</span></span><span class="brand-name">BENTECH<small>NEWS & WEATHER</small></span></a>
+      <nav class="desktop-nav" aria-label="ناوبری اصلی"><a class="nav-link active" href="#news">خبرها</a><a class="nav-link" href="#weather">آب‌وهوا</a><a class="nav-link" href="#about">درباره ما</a></nav>
+      <div class="header-actions"><span class="edition"><i></i> نسخه فارسی</span><button class="icon-btn" id="themeToggle" type="button" aria-label="تغییر پوسته" title="تغییر پوسته"><span id="themeGlyph" aria-hidden="true">☼</span></button><button class="icon-btn mobile-menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="باز کردن منو">☰</button></div>
     </header>
-
-    <main>
+    <nav class="mobile-nav" id="mobileNav" aria-label="ناوبری موبایل" hidden><a href="#news">خبرها</a><a href="#weather">آب‌وهوا</a><a href="#about">درباره ما</a></nav>
+    <main id="main">
       <section class="hero">
-        <div class="hero-copy">
-          <span class="eyebrow"><i></i> نمای زنده اطلاعات</span>
-          <h1>جهان را <em>به‌روز</em> دنبال کن.</h1>
-          <p>خبرهای منتخب و وضعیت آب‌وهوا؛ ساده، سریع و یک‌جا.</p>
-          <div class="hero-meta"><span id="todayLabel">امروز</span><span class="meta-dot">•</span><span id="clock">--:--</span></div>
-        </div>
-        <div class="hero-orbit" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="globe">B</div><span class="orbit-star star-one">✦</span><span class="orbit-star star-two">✧</span></div>
+        <div class="hero-content"><div class="eyebrow"><span class="eyebrow-line"></span> تصویر روشن‌تری از امروز</div><h1>نبض جهان،<br><em>همیشه در جریان.</em></h1><p>خبرهای مهم را دنبال کن؛ پیش از آن‌که آسمان را ترک کنی، از حال‌وهوایش باخبر شو.</p><div class="hero-actions"><a class="button button-primary" href="#news">خواندن آخرین خبرها <span aria-hidden="true">←</span></a><a class="button button-quiet" href="#weather">بررسی آب‌وهوا</a></div><div class="hero-foot"><span class="live-dot"></span><span>به‌روزرسانی لحظه‌ای منابع</span><span class="hero-separator">/</span><span id="todayLabel">امروز</span><span class="hero-separator">·</span><b id="clock">--:--</b></div></div>
+        <div class="hero-art" aria-hidden="true"><div class="art-ring ring-a"></div><div class="art-ring ring-b"></div><div class="art-core"><span>B</span><i></i></div><div class="art-label label-top">INFORMED</div><div class="art-label label-bottom">EVERY DAY · EVERYWHERE</div><div class="art-star star-a">✳</div><div class="art-star star-b">✦</div></div>
+        <div class="hero-index">01 <span>—</span> 02</div>
       </section>
 
-      <section class="weather-section" id="weather">
-        <div class="section-heading"><div><span class="eyebrow">WEATHER / آب‌وهوا</span><h2>آب‌وهوای شهر</h2></div><span class="live-pill"><i></i> اطلاعات زنده</span></div>
-        <div class="weather-card">
-          <div class="weather-main">
-            <div class="weather-location"><span class="pin">⌖</span><span id="weatherCity">تهران</span><span class="country" id="weatherCountry">ایران</span></div>
-            <div class="temperature"><span id="temperature">--</span><sup>°C</sup></div>
-            <div class="condition" id="condition">برای دریافت اطلاعات، شهر را جست‌وجو کن.</div>
-            <div class="feels">دمای محسوس: <b id="feelsLike">--</b>°</div>
-          </div>
-          <div class="weather-symbol" aria-hidden="true"><div class="sun"></div><div class="cloud cloud-a"></div><div class="cloud cloud-b"></div></div>
-          <div class="weather-stats">
-            <div><span>رطوبت</span><b id="humidity">--%</b></div>
-            <div><span>سرعت باد</span><b id="wind">-- km/h</b></div>
-            <div><span>بیشینه / کمینه</span><b><span id="high">--</span>° / <span id="low">--</span>°</b></div>
-          </div>
-          <form id="weatherForm" class="city-search"><label for="cityInput">جست‌وجوی شهر</label><div><input id="cityInput" name="city" value="تهران" maxlength="80" placeholder="مثلاً برلین یا تهران"><button type="submit">نمایش</button></div><small id="weatherStatus" role="status">منبع داده: Open-Meteo</small></form>
+      <section class="weather-section section-block" id="weather">
+        <div class="section-top"><div><div class="eyebrow">WEATHER DESK <span> / هواشناسی</span></div><h2>حال‌وهوای <em>امروز</em></h2></div><div class="section-note"><span class="live-dot"></span> داده از Open-Meteo</div></div>
+        <div class="weather-layout">
+          <article class="weather-card">
+            <div class="weather-card-top"><div><span class="card-kicker">شهر انتخاب‌شده</span><h3><span id="weatherCity">تهران</span><small id="weatherCountry">ایران</small></h3></div><span class="weather-icon" id="weatherIcon" aria-hidden="true">☀</span></div>
+            <div class="current-weather"><div class="temperature"><span id="temperature">--</span><sup>°</sup></div><div><b id="condition">در حال دریافت…</b><span class="feels">دمای محسوس <strong id="feelsLike">--</strong>°</span></div></div>
+            <div class="weather-metrics"><div><span>رطوبت</span><b id="humidity">--%</b></div><div><span>سرعت باد</span><b id="wind">-- km/h</b></div><div><span>بیشینه / کمینه</span><b><span id="high">--</span>° / <span id="low">--</span>°</b></div></div>
+            <form id="weatherForm" class="city-form"><label class="sr-only" for="cityInput">نام شهر</label><input id="cityInput" name="city" value="تهران" maxlength="80" autocomplete="off" placeholder="نام شهر را وارد کن"><button class="button button-primary" type="submit">جست‌وجو</button></form>
+            <div class="favorite-row"><button id="saveCity" class="subtle-action" type="button">＋ ذخیره این شهر</button><div id="favoriteCities" class="favorite-cities" aria-label="شهرهای ذخیره‌شده"></div></div>
+            <p class="status-line" id="weatherStatus" role="status" aria-live="polite">در حال اتصال به سرویس هواشناسی…</p>
+          </article>
+          <article class="forecast-card"><div class="forecast-heading"><div><span class="card-kicker">FORECAST</span><h3>روند دما</h3></div><span class="forecast-unit">سه روز آینده · °C</span></div><div id="forecastChart" class="forecast-chart"><div class="chart-loading">در انتظار دریافت پیش‌بینی…</div></div><div class="forecast-legend"><span><i></i> بیشینه دما</span><span><i></i> کمینه دما</span></div></article>
         </div>
       </section>
 
-      <section class="news-section" id="news">
-        <div class="section-heading news-heading"><div><span class="eyebrow">LATEST / آخرین رویدادها</span><h2>تازه‌ترین خبرها</h2></div><button class="text-button" id="refreshNews">به‌روزرسانی ↻</button></div>
-        <div class="tabs" role="tablist" aria-label="دسته‌بندی خبرها">
-          <button class="tab active" data-topic="iran" role="tab" aria-selected="true">ایران</button>
-          <button class="tab" data-topic="world" role="tab" aria-selected="false">جهان</button>
-          <button class="tab" data-topic="technology" role="tab" aria-selected="false">فناوری</button>
-          <button class="tab" data-topic="science" role="tab" aria-selected="false">علم</button>
-          <button class="tab" data-topic="sports" role="tab" aria-selected="false">ورزش</button>
-        </div>
-        <div class="news-status" id="newsStatus" role="status">در حال دریافت خبرها…</div>
-        <div class="news-grid" id="newsGrid"></div>
-        <p class="source-note">خبرها از Google News RSS دریافت می‌شوند. برای مطالعه متن کامل، وارد وب‌سایت ناشر شوید.</p>
+      <section class="news-section section-block" id="news">
+        <div class="section-top news-top"><div><div class="eyebrow">THE NEWSROOM <span> / تحریریه</span></div><h2>روایت امروز، <em>بی‌وقفه.</em></h2><p class="section-description">از میان موضوعات مختلف، آنچه برایت مهم است انتخاب کن.</p></div><button class="refresh-button" id="refreshNews" type="button"><span aria-hidden="true">↻</span> تازه‌سازی</button></div>
+        <div class="news-toolbar"><div class="tabs" role="tablist" aria-label="دسته‌بندی خبرها"><button class="tab active" data-topic="iran" role="tab" aria-selected="true">ایران</button><button class="tab" data-topic="world" role="tab" aria-selected="false">جهان</button><button class="tab" data-topic="technology" role="tab" aria-selected="false">فناوری</button><button class="tab" data-topic="science" role="tab" aria-selected="false">علم</button><button class="tab" data-topic="sports" role="tab" aria-selected="false">ورزش</button></div><label class="news-search"><span aria-hidden="true">⌕</span><input id="newsSearch" type="search" placeholder="جست‌وجو در خبرهای این دسته…" autocomplete="off" aria-label="جست‌وجو در خبرها"><kbd>/</kbd></label></div>
+        <div class="news-meta"><span id="newsStatus" role="status" aria-live="polite">در حال دریافت خبرها…</span><span id="newsCount"></span></div>
+        <div class="news-grid" id="newsGrid" aria-live="polite"><div class="news-skeleton"></div><div class="news-skeleton"></div><div class="news-skeleton"></div></div>
+        <div class="news-bottom"><span>برای مطالعه متن کامل، وارد وب‌سایت ناشر شو.</span><button id="clearSearch" class="subtle-action" type="button" hidden>پاک‌کردن جست‌وجو</button></div>
       </section>
-
-      <section class="about" id="about"><div class="about-mark">B.</div><div><h2>BENTECH</h2><p>یک داشبورد مستقل برای دسترسی سریع به خبرها و اطلاعات آب‌وهوا.</p></div><span class="version">نسخه وب ۱٫۰</span></section>
+      <section class="about-section" id="about"><div class="about-monogram">B.</div><div><span class="eyebrow">ABOUT BENTECH</span><h2>آگاه‌تر، <em>هر روز.</em></h2><p>یک تجربه مستقل فارسی برای دسترسی سریع‌تر به خبر و اطلاعات آب‌وهوا.</p></div><a href="#main" class="back-top">بازگشت به بالا ↑</a></section>
     </main>
-    <footer><span>© <span id="year"></span> BENTECH</span><span>ساخته‌شده برای دسترسی ساده‌تر به اطلاعات</span></footer>
+    <footer class="site-footer"><a class="footer-brand" href="/">BENTECH<span>.</span></a><span>© <span id="year"></span> تمامی حقوق محفوظ است.</span><span>خبر و هواشناسی، در یک نگاه.</span></footer>
   </div>
-  <script src="/static/app.js" defer></script>
 </body>
 </html>
