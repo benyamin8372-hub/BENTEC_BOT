@@ -112,6 +112,7 @@ async def weather(city: str = Query(min_length=2, max_length=80)):
         "humidity": current.get("relative_humidity_2m"),
         "wind": current.get("wind_speed_10m"),
         "condition": WEATHER_LABELS.get(current.get("weather_code"), "نامشخص"),
+        "weather_code": current.get("weather_code"),
         "high": (daily.get("temperature_2m_max") or [None])[0],
         "low": (daily.get("temperature_2m_min") or [None])[0],
         "forecast": [

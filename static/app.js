@@ -168,7 +168,6 @@ $("#saveCity").addEventListener("click", saveFavorite);
 $("#refreshNews").addEventListener("click", () => loadNews());
 $("#newsSearch").addEventListener("input", () => { clearTimeout(state.searchTimer); state.searchTimer = setTimeout(renderNews, 140); });
 $("#clearSearch").addEventListener("click", () => { $("#newsSearch").value = ""; renderNews(); $("#newsSearch").focus(); });
-$("#refreshNews").addEventListener("click", () => loadNews());
 renderFavorites();
 loadNews();
 loadWeather("تهران");
