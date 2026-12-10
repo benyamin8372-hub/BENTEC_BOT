@@ -1,4 +1,5 @@
 import asyncio
+import html
 import logging
 import os
 import sqlite3
@@ -31,14 +32,14 @@ def init_db():
     with connect() as con:
         con.execute("""CREATE TABLE IF NOT EXISTS users(
             user_id INTEGER PRIMARY KEY, first_name TEXT, username TEXT,
-            city TEXT DEFAULT '', subscribed INTEGER DEFAULT 1, joined_at TEXT)""")
+            city TEXT DEFAULT '', subscribed INTEGER DEFAULT 0, joined_at TEXT)""")
         con.execute("""CREATE TABLE IF NOT EXISTS sent_articles(
             url TEXT PRIMARY KEY, title TEXT, sent_at TEXT)""")
 
 def register_user(user):
     with connect() as con:
-        con.execute("""INSERT INTO users(user_id,first_name,username,joined_at)
-            VALUES(?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET
+        con.execute("""INSERT INTO users(user_id,first_name,username,joined_at,subscribed)
+            VALUES(?,?,?,?,0) ON CONFLICT(user_id) DO UPDATE SET
             first_name=excluded.first_name, username=excluded.username""",
             (user.id, user.first_name or "", user.username or "", datetime.now(timezone.utc).isoformat()))
 
@@ -91,9 +92,10 @@ def format_news(items, heading="📰 <b>آخرین خبرها</b>"):
         return "در حال حاضر خبر تازه‌ای دریافت نشد."
     lines = [heading, ""]
     for i, item in enumerate(items, 1):
-        title = item["title"].replace("<", "&lt;").replace(">", "&gt;")
-        source = item["source"].replace("<", "&lt;").replace(">", "&gt;")
-        lines.append(f'{i}. <a href="{item["url"]}">{title}</a>\n   <i>{source}</i>')
+        title = html.escape(str(item["title"]))
+        source = html.escape(str(item["source"]))
+        url = html.escape(str(item["url"]), quote=True)
+        lines.append(f'{i}. <a href="{url}">{title}</a>\n   <i>{source}</i>')
     return "\n\n".join(lines)
 
 async def get_weather(city):
@@ -159,6 +161,7 @@ async def weather_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 async def setcity_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
     city = " ".join(context.args).strip()
+    register_user(update.effective_user)
     if not city:
         await update.effective_message.reply_text("استفاده: /setcity Tehran")
         return
@@ -198,6 +201,7 @@ async def button_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
     elif query.data == "setcity":
         await query.message.reply_text("برای ذخیره شهر بنویس: /setcity Berlin")
     elif query.data == "subscribe":
+        register_user(query.from_user)
         set_subscription(query.from_user.id, True)
         await query.message.reply_text("عضویت خبرنامه ساعتی فعال شد.")
     elif query.data == "help":
