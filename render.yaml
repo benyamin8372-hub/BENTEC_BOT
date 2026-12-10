@@ -1,17 +1,8 @@
 services:
-  - type: worker
-    name: bentech-news-weather
+  - type: web
+    name: bentech-website
     runtime: python
     buildCommand: pip install -r requirements.txt
-    startCommand: python main.py
-    envVars:
-      - key: BOT_TOKEN
-        sync: false
-      - key: ADMIN_IDS
-        sync: false
-      - key: DB_PATH
-        value: /var/data/bentech.sqlite3
-    disk:
-      name: bentech-data
-      mountPath: /var/data
-      sizeGB: 1
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    autoDeploy: true

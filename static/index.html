@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2c">
+  <meta name="description" content="BENTECH؛ خبرهای روز و وضعیت آب‌وهوای شهرها در یک داشبورد فارسی.">
+  <title>BENTECH | خبر و آب‌وهوا</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="صفحه اصلی BENTECH">
+        <span class="brand-mark">B</span><span>BENTECH</span>
+      </a>
+      <nav><a class="active" href="#news">اخبار</a><a href="#weather">هواشناسی</a><a href="#about">درباره</a></nav>
+      <button class="icon-button" id="refreshAll" aria-label="تازه‌سازی اطلاعات" title="تازه‌سازی">↻</button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow"><i></i> نمای زنده اطلاعات</span>
+          <h1>جهان را <em>به‌روز</em> دنبال کن.</h1>
+          <p>خبرهای منتخب و وضعیت آب‌وهوا؛ ساده، سریع و یک‌جا.</p>
+          <div class="hero-meta"><span id="todayLabel">امروز</span><span class="meta-dot">•</span><span id="clock">--:--</span></div>
+        </div>
+        <div class="hero-orbit" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="globe">B</div><span class="orbit-star star-one">✦</span><span class="orbit-star star-two">✧</span></div>
+      </section>
+
+      <section class="weather-section" id="weather">
+        <div class="section-heading"><div><span class="eyebrow">WEATHER / آب‌وهوا</span><h2>آب‌وهوای شهر</h2></div><span class="live-pill"><i></i> اطلاعات زنده</span></div>
+        <div class="weather-card">
+          <div class="weather-main">
+            <div class="weather-location"><span class="pin">⌖</span><span id="weatherCity">تهران</span><span class="country" id="weatherCountry">ایران</span></div>
+            <div class="temperature"><span id="temperature">--</span><sup>°C</sup></div>
+            <div class="condition" id="condition">برای دریافت اطلاعات، شهر را جست‌وجو کن.</div>
+            <div class="feels">دمای محسوس: <b id="feelsLike">--</b>°</div>
+          </div>
+          <div class="weather-symbol" aria-hidden="true"><div class="sun"></div><div class="cloud cloud-a"></div><div class="cloud cloud-b"></div></div>
+          <div class="weather-stats">
+            <div><span>رطوبت</span><b id="humidity">--%</b></div>
+            <div><span>سرعت باد</span><b id="wind">-- km/h</b></div>
+            <div><span>بیشینه / کمینه</span><b><span id="high">--</span>° / <span id="low">--</span>°</b></div>
+          </div>
+          <form id="weatherForm" class="city-search"><label for="cityInput">جست‌وجوی شهر</label><div><input id="cityInput" name="city" value="تهران" maxlength="80" placeholder="مثلاً برلین یا تهران"><button type="submit">نمایش</button></div><small id="weatherStatus" role="status">منبع داده: Open-Meteo</small></form>
+        </div>
+      </section>
+
+      <section class="news-section" id="news">
+        <div class="section-heading news-heading"><div><span class="eyebrow">LATEST / آخرین رویدادها</span><h2>تازه‌ترین خبرها</h2></div><button class="text-button" id="refreshNews">به‌روزرسانی ↻</button></div>
+        <div class="tabs" role="tablist" aria-label="دسته‌بندی خبرها">
+          <button class="tab active" data-topic="iran" role="tab" aria-selected="true">ایران</button>
+          <button class="tab" data-topic="world" role="tab" aria-selected="false">جهان</button>
+          <button class="tab" data-topic="technology" role="tab" aria-selected="false">فناوری</button>
+          <button class="tab" data-topic="science" role="tab" aria-selected="false">علم</button>
+          <button class="tab" data-topic="sports" role="tab" aria-selected="false">ورزش</button>
+        </div>
+        <div class="news-status" id="newsStatus" role="status">در حال دریافت خبرها…</div>
+        <div class="news-grid" id="newsGrid"></div>
+        <p class="source-note">خبرها از Google News RSS دریافت می‌شوند. برای مطالعه متن کامل، وارد وب‌سایت ناشر شوید.</p>
+      </section>
+
+      <section class="about" id="about"><div class="about-mark">B.</div><div><h2>BENTECH</h2><p>یک داشبورد مستقل برای دسترسی سریع به خبرها و اطلاعات آب‌وهوا.</p></div><span class="version">نسخه وب ۱٫۰</span></section>
+    </main>
+    <footer><span>© <span id="year"></span> BENTECH</span><span>ساخته‌شده برای دسترسی ساده‌تر به اطلاعات</span></footer>
+  </div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
