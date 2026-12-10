@@ -13,7 +13,7 @@ def test_format_news_escapes_html_in_title_and_source():
         [{"title": "<breaking>", "url": "https://example.com/story", "source": "A&B <News>"}]
     )
     assert "&lt;breaking&gt;" in result
-    assert "A&B &lt;News&gt;" in result
+    assert "A&amp;B &lt;News&gt;" in result
     assert 'href="https://example.com/story"' in result
 
 
@@ -41,3 +41,23 @@ def test_unknown_user_has_no_saved_city(tmp_path, monkeypatch):
     main.init_db()
 
     assert main.get_city(999) == ""
+
+
+
+def test_new_user_is_not_subscribed_by_default(tmp_path, monkeypatch):
+    monkeypatch.setattr(main, "DB_PATH", str(tmp_path / "test.sqlite3"))
+    main.init_db()
+    user = SimpleNamespace(id=77, first_name="New", username="new_user")
+
+    main.register_user(user)
+
+    assert main.stats() == (1, 0)
+    assert main.recipients() == []
+
+
+def test_format_news_escapes_unsafe_url_attributes():
+    result = main.format_news(
+        [{"title": "News", "url": 'https://example.com/" onmouseover="alert(1)',
+          "source": "Source"}]
+    )
+    assert 'onmouseover=&quot;alert(1)' in result
