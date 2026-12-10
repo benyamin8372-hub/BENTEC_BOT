@@ -26,6 +26,14 @@ def test_news_parses_feed_and_uses_cache(monkeypatch):
         fetch.assert_awaited_once()
     asyncio.run(run())
 
+def test_news_fetch_uses_mock_http_transport(monkeypatch):
+    original=httpx.AsyncClient
+    def client_factory(*args,**kwargs):
+        kwargs["transport"]=httpx.MockTransport(lambda request:httpx.Response(200,text="<rss><channel/></rss>"))
+        return original(*args,**kwargs)
+    monkeypatch.setattr(news.httpx,"AsyncClient",client_factory)
+    assert asyncio.run(news.fetch_feed("https://example.test/rss"))=="<rss><channel/></rss>"
+
 def test_news_upstream_error_is_sanitized(monkeypatch):
     monkeypatch.setattr(news,"fetch_feed",AsyncMock(side_effect=httpx.ConnectError("internal detail")))
     async def run():
@@ -44,6 +52,22 @@ def test_weather_maps_payload_and_uses_cache(monkeypatch):
         assert second==first
         fetch.assert_awaited_once()
     asyncio.run(run())
+
+def test_weather_fetch_uses_mock_http_transport(monkeypatch):
+    original=httpx.AsyncClient
+    calls=[]
+    def handler(request):
+        calls.append(request.url.host)
+        if "geocoding" in request.url.host:
+            return httpx.Response(200,json={"results":[{"name":"Tehran","country":"Iran","latitude":35.7,"longitude":51.4}]})
+        return httpx.Response(200,json={"current":{"temperature_2m":20},"daily":{"time":[],"temperature_2m_max":[],"temperature_2m_min":[]}})
+    def client_factory(*args,**kwargs):
+        kwargs["transport"]=httpx.MockTransport(handler)
+        return original(*args,**kwargs)
+    monkeypatch.setattr(weather.httpx,"AsyncClient",client_factory)
+    place,data=asyncio.run(weather.fetch_weather_data("Tehran"))
+    assert place["name"]=="Tehran" and data["current"]["temperature_2m"]==20
+    assert len(calls)==2
 
 def test_weather_not_found_is_preserved(monkeypatch):
     monkeypatch.setattr(weather,"fetch_weather_data",AsyncMock(side_effect=HTTPException(404,"این شهر پیدا نشد.")))
